@@ -1,0 +1,103 @@
+#include "Shader.h"
+#include <SDL3/SDL.h>
+
+#include <fstream>
+#include <sstream>
+#include <string>
+
+static bool ReadFile(const char *path, std::string &text)
+{
+    std::ifstream file(path);
+    if (!file.is_open()) {
+        SDL_Log("Failed to open shader file: %s", path);
+        return false;
+    }
+
+    std::stringstream stream;
+    stream << file.rdbuf();
+    text = stream.str();
+    return true;
+}
+
+static GLuint CompileShader(GLenum type, const char *source)
+{
+    GLuint id = glCreateShader(type);
+    glShaderSource(id, 1, &source, nullptr);
+    glCompileShader(id);
+
+    GLint ok = 0;
+    glGetShaderiv(id, GL_COMPILE_STATUS, &ok);
+    if (!ok) {
+        char log[512];
+        glGetShaderInfoLog(id, sizeof(log), nullptr, log);
+
+        if (type == GL_VERTEX_SHADER)
+            SDL_Log("Vertex shader compilation failed: %s", log);
+        else
+            SDL_Log("Fragment shader compilation failed: %s", log);
+
+        glDeleteShader(id);
+        return 0;
+    }
+
+    return id;
+}
+
+bool Shader::Create(Shader &shader, const char *vertexSource, const char *fragmentSource)
+{
+    GLuint vertex = CompileShader(GL_VERTEX_SHADER, vertexSource);
+    GLuint fragment = CompileShader(GL_FRAGMENT_SHADER, fragmentSource);
+
+    if (vertex == 0 || fragment == 0) {
+        glDeleteShader(vertex);
+        glDeleteShader(fragment);
+        return false;
+    }
+
+    shader.id = glCreateProgram();
+    glAttachShader(shader.id, vertex);
+    glAttachShader(shader.id, fragment);
+    glLinkProgram(shader.id);
+
+    glDeleteShader(vertex);
+    glDeleteShader(fragment);
+
+    GLint ok = 0;
+    glGetProgramiv(shader.id, GL_LINK_STATUS, &ok);
+    if (!ok) {
+        char log[512];
+        glGetProgramInfoLog(shader.id, sizeof(log), nullptr, log);
+        SDL_Log("Shader program linking failed: %s", log);
+
+        Destroy(shader);
+        return false;
+    }
+
+    return true;
+}
+
+bool Shader::CreateFromFiles(Shader &shader, const char *vertexPath, const char *fragmentPath)
+{
+    std::string vertexSource;
+    std::string fragmentSource;
+
+    if (!ReadFile(vertexPath, vertexSource))
+        return false;
+
+    if (!ReadFile(fragmentPath, fragmentSource))
+        return false;
+
+    return Create(shader, vertexSource.c_str(), fragmentSource.c_str());
+}
+
+void Shader::Bind(Shader &shader)
+{
+    glUseProgram(shader.id);
+}
+
+void Shader::Destroy(Shader &shader)
+{
+    if (shader.id != 0)
+        glDeleteProgram(shader.id);
+    shader.id = 0;
+}

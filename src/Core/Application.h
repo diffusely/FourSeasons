@@ -2,14 +2,26 @@
 #include "Platform/SDLContext.h"
 #include "Platform/Window.h"
 
+#include <Graphics/Shader.h>
+#include <Graphics/VAO.h>
+#include <Graphics/VBO.h>
+#include <Graphics/EBO.h>
+
 #include <SDL3/SDL.h>
 #include <glad/gl.h>
 
 struct Application
 {
+    // App
     SDLContext sdl;
     Window window;
     bool running = false;
+
+    // GL
+    Shader shader;
+    VAO vao;
+    VBO vbo;
+    EBO ebo;
 
     static bool Init(Application& app);
     static void Run(Application& app);

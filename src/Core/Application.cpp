@@ -1,4 +1,5 @@
 #include "Application.h"
+#include <vector>
 
 bool Application::Init(Application &app)
 {
@@ -9,6 +10,29 @@ bool Application::Init(Application &app)
         SDLContext::Destroy(app.sdl);
         return false;
     }
+
+    bool ok = Shader::CreateFromFiles(app.shader, "shaders/basic.vert", "shaders/basic.frag");
+    if (!ok) {
+        Application::Shutdown(app);
+        return false;
+    }
+
+    std::vector<float> vertices{
+        -0.5f, -0.5f, 0.0f, 1.0f, 0.0f, 0.0f,
+        0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f
+    };
+
+    std::vector<GLuint> indices{
+        0, 1, 2
+    };
+
+    VAO::Create(app.vao);
+    VAO::Bind(app.vao);
+    VBO::Create(app.vbo, vertices.data(), vertices.size() * sizeof(float));
+    EBO::Create(app.ebo, indices.data(), (GLsizei)indices.size());
+
+    VAO::SetLayout<glm::vec3, glm::vec3>();
 
     app.running = true;
     return true;
@@ -29,6 +53,11 @@ void Application::Run(Application &app)
 
 void Application::Shutdown(Application &app)
 {
+    Shader::Destroy(app.shader);
+    EBO::Destroy(app.ebo);
+    VBO::Destroy(app.vbo);
+    VAO::Destroy(app.vao);
+
     Window::Destroy(app.window);
     SDLContext::Destroy(app.sdl);
 }
@@ -54,4 +83,9 @@ void Application::Render(Application &app)
 {
     glClearColor(0.1f, 0.2f, 0.4f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    Shader::Bind(app.shader);
+    VAO::Bind(app.vao);
+
+    glDrawElements(GL_TRIANGLES, app.ebo.count, GL_UNSIGNED_INT, nullptr);
 }
