@@ -13,4 +13,5 @@ struct Shader
 
     // Uniforms
     static void SetFloat(Shader& shader, const char* name, float value);
+    static void SetInt(Shader& shader, const char* name, int value);
 };

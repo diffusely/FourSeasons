@@ -107,3 +107,9 @@ void Shader::SetFloat(Shader &shader, const char *name, float value)
     GLint location = glGetUniformLocation(shader.id, name);
     glUniform1f(location, value);
 }
+
+void Shader::SetInt(Shader &shader, const char *name, int value)
+{
+    GLint location = glGetUniformLocation(shader.id, name);
+    glUniform1i(location, value);
+}

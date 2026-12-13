@@ -8,6 +8,7 @@
 #include "Graphics/EBO.h"
 
 #include "Graphics/GLError.h"
+#include "Graphics/Texture.h"
 
 #include <SDL3/SDL.h>
 #include <glad/gl.h>
@@ -21,6 +22,8 @@ struct Application
 
     // GL
     Shader shader;
+    Texture texture;
+    Texture snow;
     VAO vao;
     VBO vbo;
     EBO ebo;

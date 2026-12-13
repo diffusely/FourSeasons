@@ -50,7 +50,7 @@ vendor/         third-party libraries
 
 - [x] Window, OpenGL context, main loop
 - [x] Shaders and first triangle
-- [ ] Textures
+- [x] Textures
 - [ ] 3D and camera
 - [ ] Debug UI (ImGui)
 - [ ] Lighting

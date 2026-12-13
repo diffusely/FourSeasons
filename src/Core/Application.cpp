@@ -18,11 +18,21 @@ bool Application::Init(Application &app)
         return false;
     }
 
+    if (!Texture::Create(app.texture, "assets/textures/grass.png")) {
+        Application::Shutdown(app);
+        return false;
+    }
+
+    if (!Texture::Create(app.snow, "assets/textures/snow.png")) {
+        Application::Shutdown(app);
+        return false;
+    }
+
     std::vector<float> vertices{
-        -0.5f, -0.5f, 0.0f, 1.0f, 0.0f, 0.0f,
-        0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f,
-        -0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f,
-        0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f
+        -0.5f, -0.5f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+        0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f,
+        -0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f,
+        0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f
     };
 
     std::vector<GLuint> indices{
@@ -35,8 +45,7 @@ bool Application::Init(Application &app)
     VBO::Create(app.vbo, vertices.data(), vertices.size() * sizeof(float));
     EBO::Create(app.ebo, indices.data(), (GLsizei)indices.size());
 
-    VAO::SetLayout<glm::vec3, glm::vec3>();
-
+    VAO::SetLayout<glm::vec3, glm::vec3, glm::vec2>();
 
     CheckGLError("Init");
     app.running = true;
@@ -59,6 +68,7 @@ void Application::Run(Application &app)
 void Application::Shutdown(Application &app)
 {
     Shader::Destroy(app.shader);
+    Texture::Destroy(app.texture);
     EBO::Destroy(app.ebo);
     VBO::Destroy(app.vbo);
     VAO::Destroy(app.vao);
@@ -90,10 +100,16 @@ void Application::Render(Application &app)
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     Shader::Bind(app.shader);
+    Texture::Bind(app.texture, 0);
+    Texture::Bind(app.snow, 1);
+    VAO::Bind(app.vao);
+
+    Shader::SetInt(app.shader, "uTexture", 0);
     float time = SDL_GetTicks() / 1000.0f;
 
-    Shader::SetFloat(app.shader, "uBrightness", std::sin(time) * 0.5f + 0.5f);
-    VAO::Bind(app.vao);
+    Texture::Bind(app.snow, 1);
+    Shader::SetInt(app.shader, "uSnow", 1);
+    Shader::SetFloat(app.shader, "uSnowAmount", std::sin(time) * 0.5f + 0.5f);
 
     glDrawElements(GL_TRIANGLES, app.ebo.count, GL_UNSIGNED_INT, nullptr);
     CheckGLError("Render");

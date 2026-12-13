@@ -1,10 +1,16 @@
 #version 330 core
 
 in vec3 vColor;
-uniform float uBrightness;
+in vec2 vUV;
+
+uniform sampler2D uTexture;
+uniform sampler2D uSnow;
+uniform float uSnowAmount;
 out vec4 FragColor;
 
 void main()
 {
-    FragColor = vec4(vColor * uBrightness, 1.0);
+    vec4 grass = texture(uTexture, vUV);
+    vec4 snow = texture(uSnow, vUV);
+    FragColor = mix(grass, snow, uSnowAmount);
 }
