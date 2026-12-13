@@ -49,7 +49,7 @@ vendor/         third-party libraries
 ## Progress
 
 - [x] Window, OpenGL context, main loop
-- [ ] Shaders and first triangle
+- [x] Shaders and first triangle
 - [ ] Textures
 - [ ] 3D and camera
 - [ ] Debug UI (ImGui)

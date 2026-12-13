@@ -2,10 +2,12 @@
 #include "Platform/SDLContext.h"
 #include "Platform/Window.h"
 
-#include <Graphics/Shader.h>
-#include <Graphics/VAO.h>
-#include <Graphics/VBO.h>
-#include <Graphics/EBO.h>
+#include "Graphics/Shader.h"
+#include "Graphics/VAO.h"
+#include "Graphics/VBO.h"
+#include "Graphics/EBO.h"
+
+#include "Graphics/GLError.h"
 
 #include <SDL3/SDL.h>
 #include <glad/gl.h>

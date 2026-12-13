@@ -101,3 +101,9 @@ void Shader::Destroy(Shader &shader)
         glDeleteProgram(shader.id);
     shader.id = 0;
 }
+
+void Shader::SetFloat(Shader &shader, const char *name, float value)
+{
+    GLint location = glGetUniformLocation(shader.id, name);
+    glUniform1f(location, value);
+}

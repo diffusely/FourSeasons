@@ -1,5 +1,6 @@
 #include "Application.h"
 #include <vector>
+#include <cmath>
 
 bool Application::Init(Application &app)
 {
@@ -20,11 +21,13 @@ bool Application::Init(Application &app)
     std::vector<float> vertices{
         -0.5f, -0.5f, 0.0f, 1.0f, 0.0f, 0.0f,
         0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.0f,
-        0.0f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f
+        -0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f,
+        0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 1.0f
     };
 
     std::vector<GLuint> indices{
-        0, 1, 2
+        0, 1, 3,
+        0, 3, 2
     };
 
     VAO::Create(app.vao);
@@ -34,6 +37,8 @@ bool Application::Init(Application &app)
 
     VAO::SetLayout<glm::vec3, glm::vec3>();
 
+
+    CheckGLError("Init");
     app.running = true;
     return true;
 }
@@ -85,7 +90,11 @@ void Application::Render(Application &app)
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     Shader::Bind(app.shader);
+    float time = SDL_GetTicks() / 1000.0f;
+
+    Shader::SetFloat(app.shader, "uBrightness", std::sin(time) * 0.5f + 0.5f);
     VAO::Bind(app.vao);
 
     glDrawElements(GL_TRIANGLES, app.ebo.count, GL_UNSIGNED_INT, nullptr);
+    CheckGLError("Render");
 }
