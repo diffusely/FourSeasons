@@ -30,43 +30,42 @@ bool Application::Init(Application &app)
         return false;
     }
 
-    // Cube: 6 faces, 4 vertices each. Position, color, UV
     std::vector<float> vertices{
         // Front
-        -0.5f, -0.5f,  0.5f,  1.0f, 0.0f, 0.0f,  0.0f, 0.0f,
-         0.5f, -0.5f,  0.5f,  1.0f, 0.0f, 0.0f,  1.0f, 0.0f,
-        -0.5f,  0.5f,  0.5f,  1.0f, 0.0f, 0.0f,  0.0f, 1.0f,
-         0.5f,  0.5f,  0.5f,  1.0f, 0.0f, 0.0f,  1.0f, 1.0f,
+        -0.5f, -0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  0.0f, 0.0f,
+         0.5f, -0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  1.0f, 0.0f,
+        -0.5f,  0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  0.0f, 1.0f,
+         0.5f,  0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  1.0f, 1.0f,
 
         // Back
-         0.5f, -0.5f, -0.5f,  0.0f, 1.0f, 0.0f,  0.0f, 0.0f,
-        -0.5f, -0.5f, -0.5f,  0.0f, 1.0f, 0.0f,  1.0f, 0.0f,
-         0.5f,  0.5f, -0.5f,  0.0f, 1.0f, 0.0f,  0.0f, 1.0f,
-        -0.5f,  0.5f, -0.5f,  0.0f, 1.0f, 0.0f,  1.0f, 1.0f,
+         0.5f, -0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  0.0f, 0.0f,
+        -0.5f, -0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  1.0f, 0.0f,
+         0.5f,  0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  0.0f, 1.0f,
+        -0.5f,  0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  1.0f, 1.0f,
 
         // Left
-        -0.5f, -0.5f, -0.5f,  0.0f, 0.0f, 1.0f,  0.0f, 0.0f,
-        -0.5f, -0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  1.0f, 0.0f,
-        -0.5f,  0.5f, -0.5f,  0.0f, 0.0f, 1.0f,  0.0f, 1.0f,
-        -0.5f,  0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  1.0f, 1.0f,
+        -0.5f, -0.5f, -0.5f,  -1.0f, 0.0f, 0.0f,  0.0f, 0.0f,
+        -0.5f, -0.5f,  0.5f,  -1.0f, 0.0f, 0.0f,  1.0f, 0.0f,
+        -0.5f,  0.5f, -0.5f,  -1.0f, 0.0f, 0.0f,  0.0f, 1.0f,
+        -0.5f,  0.5f,  0.5f,  -1.0f, 0.0f, 0.0f,  1.0f, 1.0f,
 
         // Right
-         0.5f, -0.5f,  0.5f,  1.0f, 1.0f, 0.0f,  0.0f, 0.0f,
-         0.5f, -0.5f, -0.5f,  1.0f, 1.0f, 0.0f,  1.0f, 0.0f,
-         0.5f,  0.5f,  0.5f,  1.0f, 1.0f, 0.0f,  0.0f, 1.0f,
-         0.5f,  0.5f, -0.5f,  1.0f, 1.0f, 0.0f,  1.0f, 1.0f,
+         0.5f, -0.5f,  0.5f,  1.0f, 0.0f, 0.0f,  0.0f, 0.0f,
+         0.5f, -0.5f, -0.5f,  1.0f, 0.0f, 0.0f,  1.0f, 0.0f,
+         0.5f,  0.5f,  0.5f,  1.0f, 0.0f, 0.0f,  0.0f, 1.0f,
+         0.5f,  0.5f, -0.5f,  1.0f, 0.0f, 0.0f,  1.0f, 1.0f,
 
         // Top
-        -0.5f,  0.5f,  0.5f,  0.0f, 1.0f, 1.0f,  0.0f, 0.0f,
-         0.5f,  0.5f,  0.5f,  0.0f, 1.0f, 1.0f,  1.0f, 0.0f,
-        -0.5f,  0.5f, -0.5f,  0.0f, 1.0f, 1.0f,  0.0f, 1.0f,
-         0.5f,  0.5f, -0.5f,  0.0f, 1.0f, 1.0f,  1.0f, 1.0f,
+        -0.5f,  0.5f,  0.5f,  0.0f, 1.0f, 0.0f,  0.0f, 0.0f,
+         0.5f,  0.5f,  0.5f,  0.0f, 1.0f, 0.0f,  1.0f, 0.0f,
+        -0.5f,  0.5f, -0.5f,  0.0f, 1.0f, 0.0f,  0.0f, 1.0f,
+         0.5f,  0.5f, -0.5f,  0.0f, 1.0f, 0.0f,  1.0f, 1.0f,
 
         // Bottom
-        -0.5f, -0.5f, -0.5f,  1.0f, 0.0f, 1.0f,  0.0f, 0.0f,
-         0.5f, -0.5f, -0.5f,  1.0f, 0.0f, 1.0f,  1.0f, 0.0f,
-        -0.5f, -0.5f,  0.5f,  1.0f, 0.0f, 1.0f,  0.0f, 1.0f,
-         0.5f, -0.5f,  0.5f,  1.0f, 0.0f, 1.0f,  1.0f, 1.0f
+        -0.5f, -0.5f, -0.5f,  0.0f, -1.0f, 0.0f,  0.0f, 0.0f,
+         0.5f, -0.5f, -0.5f,  0.0f, -1.0f, 0.0f,  1.0f, 0.0f,
+        -0.5f, -0.5f,  0.5f,  0.0f, -1.0f, 0.0f,  0.0f, 1.0f,
+         0.5f, -0.5f,  0.5f,  0.0f, -1.0f, 0.0f,  1.0f, 1.0f
     };
 
     std::vector<GLuint> indices{
@@ -78,14 +77,9 @@ bool Application::Init(Application &app)
         20, 21, 23,  20, 23, 22   // Bottom
     };
 
-    VAO::Create(app.vao);
-    VAO::Bind(app.vao);
-    VBO::Create(app.vbo, vertices.data(), vertices.size() * sizeof(float));
-    EBO::Create(app.ebo, indices.data(), (GLsizei)indices.size());
+    Mesh::Create(app.cube, vertices, indices);
 
-    VAO::SetLayout<glm::vec3, glm::vec3, glm::vec2>();
 
-    CheckGLError("Init");
     app.running = true;
 
     // SDl
@@ -97,6 +91,10 @@ bool Application::Init(Application &app)
     // Time
     app.lastTime = SDL_GetTicksNS();
 
+    // UI
+    DebugUI::Create(app.ui, app.window);
+
+    CheckGLError("Init");
     return true;
 }
 
@@ -120,12 +118,11 @@ void Application::Run(Application &app)
 
 void Application::Shutdown(Application &app)
 {
+    DebugUI::Destroy(app.ui);
     Shader::Destroy(app.shader);
     Texture::Destroy(app.texture);
     Texture::Destroy(app.snow);
-    EBO::Destroy(app.ebo);
-    VBO::Destroy(app.vbo);
-    VAO::Destroy(app.vao);
+    Mesh::Destroy(app.cube);
 
     Window::Destroy(app.window);
     SDLContext::Destroy(app.sdl);
@@ -136,6 +133,8 @@ void Application::ProcessEvents(Application &app)
     SDL_Event event;
 
     while (SDL_PollEvent(&event)) {
+        ImGui_ImplSDL3_ProcessEvent(&event);
+
         if (event.type == SDL_EVENT_QUIT)
             app.running = false;
             
@@ -146,11 +145,16 @@ void Application::ProcessEvents(Application &app)
             SDL_Log("Resized: %d x %d", app.window.width, app.window.height);
         }
 
-        if (event.type == SDL_EVENT_MOUSE_MOTION)
+        if (event.type == SDL_EVENT_MOUSE_MOTION && !app.cursorVisible)
             Camera::Look(app.camera, event.motion.xrel, event.motion.yrel);
 
         if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)
             app.running = false;
+
+        if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_TAB) {
+            app.cursorVisible = !app.cursorVisible;
+            SDL_SetWindowRelativeMouseMode(app.window.handle, !app.cursorVisible);
+        }
     }
 }
 
@@ -159,31 +163,70 @@ void Application::Render(Application &app)
     if (app.window.height == 0)
         return;
 
-    glClearColor(0.1f, 0.2f, 0.4f, 1.0f);
+    glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    if (app.wireframe)
+        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+    else
+        glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
     Shader::Bind(app.shader);
     Texture::Bind(app.texture, 0);
     Texture::Bind(app.snow, 1);
-    VAO::Bind(app.vao);
 
     Shader::SetInt(app.shader, "uTexture", 0);
     float time = SDL_GetTicks() / 1000.0f;
 
     Shader::SetInt(app.shader, "uSnow", 1);
-    Shader::SetFloat(app.shader, "uSnowAmount", std::sin(time) * 0.5f + 0.5f);
+    Shader::SetFloat(app.shader, "uSnowAmount", app.snowAmount);
 
     float aspect = (float)app.window.width / (float)app.window.height;
 
-    glm::mat4 model = glm::rotate(glm::mat4(1.0f), time, glm::normalize(glm::vec3(0.5f, 1.0f, 0.0f)));
     glm::mat4 view = Camera::GetView(app.camera);
     glm::mat4 projection = glm::perspective(glm::radians(45.0f), aspect, 0.1f, 100.0f);
 
-    Shader::SetMat4(app.shader, "uModel", model);
     Shader::SetMat4(app.shader, "uView", view);
     Shader::SetMat4(app.shader, "uProjection", projection);
 
-    glDrawElements(GL_TRIANGLES, app.ebo.count, GL_UNSIGNED_INT, nullptr);
+    float angle = glm::radians(app.sunAngle);
+    glm::vec3 sunDir = glm::normalize(glm::vec3(std::cos(angle), std::sin(angle), 0.3f));
+
+    Shader::SetVec3(app.shader, "uSunDir", sunDir);
+    Shader::SetVec3(app.shader, "uSunColor", app.sunColor);
+    Shader::SetVec3(app.shader, "uCameraPos", app.camera.position);
+    Shader::SetFloat(app.shader, "uAmbient", app.ambient);
+
+    std::vector<glm::vec3> positions{
+        { 0.0f, 0.0f,  0.0f},
+        { 2.0f, 0.5f, -3.0f},
+        {-2.0f, 1.0f, -5.0f},
+        { 1.0f, -1.0f, -8.0f}
+    };
+
+    for (const glm::vec3& position : positions) {
+        glm::mat4 model = glm::translate(glm::mat4(1.0f), position);
+        model = glm::rotate(model, 0.f, glm::normalize(glm::vec3(0.5f, 1.0f, 0.0f)));
+
+        Shader::SetMat4(app.shader, "uModel", model);
+        Mesh::Draw(app.cube);
+    }
+
+    DebugUI::Begin();
+    ImGui::Begin("Debug");
+    ImGui::Text("FPS: %.0f", ImGui::GetIO().Framerate);
+    ImGui::Text("Camera: %.1f %.1f %.1f", app.camera.position.x, 
+                                          app.camera.position.y, 
+                                          app.camera.position.z);
+    ImGui::SliderFloat("Snow", &app.snowAmount, 0.0f, 1.0f);
+    ImGui::SliderFloat("Speed", &app.camera.speed, 1.0f, 20.0f);
+    ImGui::SliderFloat("Sun angle", &app.sunAngle, 0.0f, 360.0f);
+    ImGui::SliderFloat("Ambient", &app.ambient, 0.0f, 1.0f);
+    ImGui::ColorEdit3("Sun color", &app.sunColor.x);
+    ImGui::Checkbox("Wireframe", &app.wireframe);
+    ImGui::End();
+    DebugUI::End();
+
     CheckGLError("Render");
 }
 

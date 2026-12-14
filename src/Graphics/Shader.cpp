@@ -120,3 +120,9 @@ void Shader::SetMat4(Shader &shader, const char *name, const glm::mat4 &value)
     GLint location = glGetUniformLocation(shader.id, name);
     glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(value));
 }
+
+void Shader::SetVec3(Shader &shader, const char* name, const glm::vec3& value)
+{
+    GLint location = glGetUniformLocation(shader.id, name);
+    glUniform3fv(location, 1, glm::value_ptr(value));
+}

@@ -11,6 +11,9 @@
 #include "Graphics/Texture.h"
 
 #include "Graphics/Camera.h"
+#include "Graphics/Mesh.h"
+
+#include "Debug/DebugUI.h"
 
 #include <SDL3/SDL.h>
 #include <glad/gl.h>
@@ -26,9 +29,8 @@ struct Application
     Shader shader;
     Texture texture;
     Texture snow;
-    VAO vao;
-    VBO vbo;
-    EBO ebo;
+
+    Mesh cube;
 
     // Camera
     Camera camera;
@@ -36,6 +38,18 @@ struct Application
     // Time
     Uint64 lastTime = 0;
 
+    // UI
+    DebugUI ui;
+    bool cursorVisible = false;
+    bool wireframe = false;
+    float snowAmount = 0.0f;
+
+    // Sun
+    float sunAngle = 50.0f;
+    float ambient = 0.2f;
+    glm::vec3 sunColor{1.0f, 0.95f, 0.85f};
+
+    // Functions
     static bool Init(Application& app);
     static void Run(Application& app);
     static void Shutdown(Application& app);

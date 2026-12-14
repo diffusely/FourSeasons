@@ -6,3 +6,6 @@ out/
 *.user
 
 docs/
+
+# ImGui window layout
+imgui.ini

@@ -51,8 +51,8 @@ vendor/         third-party libraries
 - [x] Window, OpenGL context, main loop
 - [x] Shaders and first triangle
 - [x] Textures
-- [ ] 3D and camera
-- [ ] Debug UI (ImGui)
+- [x] 3D and camera
+- [x] Debug UI (ImGui)
 - [ ] Lighting
 - [ ] Island terrain
 - [ ] Day/night cycle
