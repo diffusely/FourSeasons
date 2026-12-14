@@ -88,6 +88,9 @@ bool Application::Init(Application &app)
     CheckGLError("Init");
     app.running = true;
 
+    // SDl
+    SDL_SetWindowRelativeMouseMode(app.window.handle, true);
+
     // GL
     glEnable(GL_DEPTH_TEST);
 
@@ -142,6 +145,12 @@ void Application::ProcessEvents(Application &app)
             glViewport(0, 0, app.window.width, app.window.height);
             SDL_Log("Resized: %d x %d", app.window.width, app.window.height);
         }
+
+        if (event.type == SDL_EVENT_MOUSE_MOTION)
+            Camera::Look(app.camera, event.motion.xrel, event.motion.yrel);
+
+        if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)
+            app.running = false;
     }
 }
 

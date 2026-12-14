@@ -12,6 +12,9 @@ struct Camera
     float pitch = 0;
     float speed = 3;
 
+    float sensitivity = 0.1f;
+
     static glm::mat4 GetView(const Camera& camera);
     static void Move(Camera& camera, float dt);
+    static void Look(Camera& camera, float dx, float dy);
 };
