@@ -12,6 +12,9 @@ struct Shader
     static void Bind(Shader& shader);
     static void Destroy(Shader& shader);
 
+    // Bind uniforms
+    static void BindBlock(Shader& shader, const char* name, GLuint slot);
+
     // Uniforms
     static void SetFloat(Shader& shader, const char* name, float value);
     static void SetInt(Shader& shader, const char* name, int value);

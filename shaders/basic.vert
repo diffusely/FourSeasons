@@ -9,8 +9,15 @@ out vec3 vWorldPos;
 out vec2 vUV;
 
 uniform mat4 uModel;
-uniform mat4 uView;
-uniform mat4 uProjection;
+
+layout (std140) uniform Frame
+{
+    mat4 uView;
+    mat4 uProjection;
+    vec4 uCameraPos;
+    vec4 uSunDir;
+    vec4 uSunColor;   // w = ambient
+};
 
 void main()
 {

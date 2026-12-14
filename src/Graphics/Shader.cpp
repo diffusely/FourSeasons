@@ -103,6 +103,16 @@ void Shader::Destroy(Shader &shader)
     shader.id = 0;
 }
 
+void Shader::BindBlock(Shader &shader, const char *name, GLuint slot)
+{
+    GLuint index = glGetUniformBlockIndex(shader.id, name);
+    if (index == GL_INVALID_INDEX) {
+        SDL_Log("Uniform block not found: %s", name);
+        return;
+    }
+    glUniformBlockBinding(shader.id, index, slot);
+}
+
 void Shader::SetFloat(Shader &shader, const char *name, float value)
 {
     GLint location = glGetUniformLocation(shader.id, name);

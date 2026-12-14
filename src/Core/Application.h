@@ -7,6 +7,9 @@
 #include "Graphics/VBO.h"
 #include "Graphics/EBO.h"
 
+#include "Graphics/UBO.h"
+#include "Graphics/FrameData.h"
+
 #include "Graphics/GLError.h"
 #include "Graphics/Texture.h"
 
@@ -14,6 +17,8 @@
 #include "Graphics/Mesh.h"
 
 #include "Debug/DebugUI.h"
+
+#include "World/Terrain.h"
 
 #include <SDL3/SDL.h>
 #include <glad/gl.h>
@@ -27,11 +32,14 @@ struct Application
 
     // GL
     Shader shader;
+
     Texture texture;
     Texture snow;
+    Texture sand;
+    Texture rock;
 
-    Mesh cube;
-
+    Terrain terrain;
+    UBO frameUBO;
     // Camera
     Camera camera;
 

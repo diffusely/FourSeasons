@@ -30,55 +30,19 @@ bool Application::Init(Application &app)
         return false;
     }
 
-    std::vector<float> vertices{
-        // Front
-        -0.5f, -0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  0.0f, 0.0f,
-         0.5f, -0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  1.0f, 0.0f,
-        -0.5f,  0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  0.0f, 1.0f,
-         0.5f,  0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  1.0f, 1.0f,
+    if (!Texture::Create(app.sand, "assets/textures/sand.png")) {
+        Application::Shutdown(app);
+        return false;
+    }
 
-        // Back
-         0.5f, -0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  0.0f, 0.0f,
-        -0.5f, -0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  1.0f, 0.0f,
-         0.5f,  0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  0.0f, 1.0f,
-        -0.5f,  0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  1.0f, 1.0f,
+    if (!Texture::Create(app.rock, "assets/textures/rock.png")) {
+        Application::Shutdown(app);
+        return false;
+    }
 
-        // Left
-        -0.5f, -0.5f, -0.5f,  -1.0f, 0.0f, 0.0f,  0.0f, 0.0f,
-        -0.5f, -0.5f,  0.5f,  -1.0f, 0.0f, 0.0f,  1.0f, 0.0f,
-        -0.5f,  0.5f, -0.5f,  -1.0f, 0.0f, 0.0f,  0.0f, 1.0f,
-        -0.5f,  0.5f,  0.5f,  -1.0f, 0.0f, 0.0f,  1.0f, 1.0f,
-
-        // Right
-         0.5f, -0.5f,  0.5f,  1.0f, 0.0f, 0.0f,  0.0f, 0.0f,
-         0.5f, -0.5f, -0.5f,  1.0f, 0.0f, 0.0f,  1.0f, 0.0f,
-         0.5f,  0.5f,  0.5f,  1.0f, 0.0f, 0.0f,  0.0f, 1.0f,
-         0.5f,  0.5f, -0.5f,  1.0f, 0.0f, 0.0f,  1.0f, 1.0f,
-
-        // Top
-        -0.5f,  0.5f,  0.5f,  0.0f, 1.0f, 0.0f,  0.0f, 0.0f,
-         0.5f,  0.5f,  0.5f,  0.0f, 1.0f, 0.0f,  1.0f, 0.0f,
-        -0.5f,  0.5f, -0.5f,  0.0f, 1.0f, 0.0f,  0.0f, 1.0f,
-         0.5f,  0.5f, -0.5f,  0.0f, 1.0f, 0.0f,  1.0f, 1.0f,
-
-        // Bottom
-        -0.5f, -0.5f, -0.5f,  0.0f, -1.0f, 0.0f,  0.0f, 0.0f,
-         0.5f, -0.5f, -0.5f,  0.0f, -1.0f, 0.0f,  1.0f, 0.0f,
-        -0.5f, -0.5f,  0.5f,  0.0f, -1.0f, 0.0f,  0.0f, 1.0f,
-         0.5f, -0.5f,  0.5f,  0.0f, -1.0f, 0.0f,  1.0f, 1.0f
-    };
-
-    std::vector<GLuint> indices{
-         0,  1,  3,   0,  3,  2,  // Front
-         4,  5,  7,   4,  7,  6,  // Back
-         8,  9, 11,   8, 11, 10,  // Left
-        12, 13, 15,  12, 15, 14,  // Right
-        16, 17, 19,  16, 19, 18,  // Top
-        20, 21, 23,  20, 23, 22   // Bottom
-    };
-
-    Mesh::Create(app.cube, vertices, indices);
-
+    Terrain::Create(app.terrain);
+    UBO::Create(app.frameUBO, sizeof(FrameData), 0);
+    Shader::BindBlock(app.shader, "Frame", 0);
 
     app.running = true;
 
@@ -120,9 +84,14 @@ void Application::Shutdown(Application &app)
 {
     DebugUI::Destroy(app.ui);
     Shader::Destroy(app.shader);
+    
     Texture::Destroy(app.texture);
     Texture::Destroy(app.snow);
-    Mesh::Destroy(app.cube);
+    Texture::Destroy(app.sand); 
+    Texture::Destroy(app.rock);
+    
+    Terrain::Destroy(app.terrain);
+    UBO::Destroy(app.frameUBO);
 
     Window::Destroy(app.window);
     SDLContext::Destroy(app.sdl);
@@ -174,43 +143,33 @@ void Application::Render(Application &app)
     Shader::Bind(app.shader);
     Texture::Bind(app.texture, 0);
     Texture::Bind(app.snow, 1);
+    Texture::Bind(app.sand, 2);
+    Texture::Bind(app.rock, 3);
 
+    Shader::SetInt(app.shader, "uSand", 2);
+    Shader::SetInt(app.shader, "uRock", 3);
     Shader::SetInt(app.shader, "uTexture", 0);
-    float time = SDL_GetTicks() / 1000.0f;
-
     Shader::SetInt(app.shader, "uSnow", 1);
     Shader::SetFloat(app.shader, "uSnowAmount", app.snowAmount);
 
     float aspect = (float)app.window.width / (float)app.window.height;
 
     glm::mat4 view = Camera::GetView(app.camera);
-    glm::mat4 projection = glm::perspective(glm::radians(45.0f), aspect, 0.1f, 100.0f);
-
-    Shader::SetMat4(app.shader, "uView", view);
-    Shader::SetMat4(app.shader, "uProjection", projection);
+    glm::mat4 projection = glm::perspective(glm::radians(45.0f), aspect, 0.1f, 500.0f);
 
     float angle = glm::radians(app.sunAngle);
     glm::vec3 sunDir = glm::normalize(glm::vec3(std::cos(angle), std::sin(angle), 0.3f));
 
-    Shader::SetVec3(app.shader, "uSunDir", sunDir);
-    Shader::SetVec3(app.shader, "uSunColor", app.sunColor);
-    Shader::SetVec3(app.shader, "uCameraPos", app.camera.position);
-    Shader::SetFloat(app.shader, "uAmbient", app.ambient);
+    FrameData frame;
+    frame.view = view;
+    frame.projection = projection;
+    frame.cameraPos = glm::vec4(app.camera.position, 1.0f);
+    frame.sunDir = glm::vec4(sunDir, 0.0f);
+    frame.sunColor = glm::vec4(app.sunColor, app.ambient);
+    UBO::Update(app.frameUBO, &frame, sizeof(FrameData));
 
-    std::vector<glm::vec3> positions{
-        { 0.0f, 0.0f,  0.0f},
-        { 2.0f, 0.5f, -3.0f},
-        {-2.0f, 1.0f, -5.0f},
-        { 1.0f, -1.0f, -8.0f}
-    };
-
-    for (const glm::vec3& position : positions) {
-        glm::mat4 model = glm::translate(glm::mat4(1.0f), position);
-        model = glm::rotate(model, 0.f, glm::normalize(glm::vec3(0.5f, 1.0f, 0.0f)));
-
-        Shader::SetMat4(app.shader, "uModel", model);
-        Mesh::Draw(app.cube);
-    }
+    Shader::SetMat4(app.shader, "uModel", glm::mat4(1.0f));
+    Terrain::Draw(app.terrain);
 
     DebugUI::Begin();
     ImGui::Begin("Debug");
