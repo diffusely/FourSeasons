@@ -1,6 +1,7 @@
 #pragma once
 
 #include <glad/gl.h>
+#include <glm/glm.hpp>
 
 struct Shader
 {
@@ -14,4 +15,5 @@ struct Shader
     // Uniforms
     static void SetFloat(Shader& shader, const char* name, float value);
     static void SetInt(Shader& shader, const char* name, int value);
+    static void SetMat4(Shader& shader, const char* name, const glm::mat4& value);
 };

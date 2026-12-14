@@ -1,5 +1,6 @@
 #include "Shader.h"
 #include <SDL3/SDL.h>
+#include <glm/gtc/type_ptr.hpp>
 
 #include <fstream>
 #include <sstream>
@@ -112,4 +113,10 @@ void Shader::SetInt(Shader &shader, const char *name, int value)
 {
     GLint location = glGetUniformLocation(shader.id, name);
     glUniform1i(location, value);
+}
+
+void Shader::SetMat4(Shader &shader, const char *name, const glm::mat4 &value)
+{
+    GLint location = glGetUniformLocation(shader.id, name);
+    glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(value));
 }
