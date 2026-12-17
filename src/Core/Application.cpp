@@ -24,6 +24,11 @@ bool Application::Init(Application &app)
         return false;
     }
 
+    if (!Water::Create(app.water)) {
+        Application::Shutdown(app);
+        return false;
+    }
+
     if (!Texture::Create(app.texture, "assets/textures/grass.png")) {
         Application::Shutdown(app);
         return false;
@@ -89,7 +94,8 @@ void Application::Shutdown(Application &app)
     DebugUI::Destroy(app.ui);
     Shader::Destroy(app.shader);
     Sky::Destroy(app.sky);
-    
+    Water::Destroy(app.water);
+
     Texture::Destroy(app.texture);
     Texture::Destroy(app.snow);
     Texture::Destroy(app.sand); 
@@ -173,13 +179,18 @@ void Application::Render(Application &app)
     frame.zenithColor = glm::vec4(app.env.zenithColor, 1.0f);
     frame.horizonColor = glm::vec4(app.env.horizonColor, 1.0f);
 
+    frame.moonColor = glm::vec4(app.env.moonColor, 1.0f);
+    frame.fog = glm::vec4(app.env.fogDensity, 0.0f, 0.0f, 0.0f);
+
     UBO::Update(app.frameUBO, &frame, sizeof(FrameData));
 
     Sky::Draw(app.sky);
+
     Shader::Bind(app.shader);
 
     Shader::SetMat4(app.shader, "uModel", glm::mat4(1.0f));
     Terrain::Draw(app.terrain);
+    Water::Draw(app.water, SDL_GetTicks() / 1000.0f);
 
     DebugUI::Begin();
     ImGui::Begin("Debug");
@@ -191,6 +202,7 @@ void Application::Render(Application &app)
     ImGui::SliderFloat("Speed", &app.camera.speed, 1.0f, 20.0f);
     ImGui::SliderFloat("Time", &app.clock.timeOfDay, 0.0f, 24.0f);
     ImGui::SliderFloat("Time speed", &app.clock.speed, 0.0f, 5.0f);
+    ImGui::SliderFloat("Fog", &app.env.fogBase, 0.0f, 0.05f);
     ImGui::Checkbox("Wireframe", &app.wireframe);
     ImGui::End();
     DebugUI::End();

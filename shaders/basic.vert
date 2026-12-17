@@ -19,6 +19,8 @@ layout (std140) uniform Frame
     vec4 uSunColor;   // w = ambient
     vec4 uZenithColor;
     vec4 uHorizonColor;
+    vec4 uMoonColor;
+    vec4 uFog;
 };
 
 void main()

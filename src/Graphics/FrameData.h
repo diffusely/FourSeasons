@@ -11,4 +11,7 @@ struct FrameData
 
     glm::vec4 zenithColor{0.0f};
     glm::vec4 horizonColor{0.0f};
+
+    glm::vec4 moonColor{0.0f};
+    glm::vec4 fog{0.0f}; 
 };

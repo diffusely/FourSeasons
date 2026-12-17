@@ -9,6 +9,8 @@ layout (std140) uniform Frame
     vec4 uSunColor;
     vec4 uZenithColor;
     vec4 uHorizonColor;
+    vec4 uMoonColor;
+    vec4 uFog;
 };
 
 out vec3 vRay;

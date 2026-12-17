@@ -22,6 +22,7 @@
 #include "World/WorldClock.h"
 #include "World/Environment.h"
 #include "World/Sky.h"
+#include "World/Water.h"
 
 #include <SDL3/SDL.h>
 #include <glad/gl.h>
@@ -59,6 +60,7 @@ struct Application
     WorldClock clock;
     Environment env;
     Sky sky;
+    Water water;
 
     // Functions
     static bool Init(Application& app);

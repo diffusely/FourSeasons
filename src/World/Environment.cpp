@@ -15,6 +15,10 @@ void Environment::Update(Environment &env, const WorldClock &clock)
     env.sunColor = glm::mix(orange, white, glm::smoothstep(0.0f, 0.4f, height));
     env.sunColor *= glm::smoothstep(-0.05f, 0.1f, height);
 
+    glm::vec3 moonLight(0.15f, 0.2f, 0.35f);
+    env.moonColor = moonLight * glm::smoothstep(-0.05f, 0.1f, -height);
+    env.fogDensity = env.fogBase + sunset * 0.006f;
+
     glm::vec3 nightZenith(0.01f, 0.01f, 0.04f);
     glm::vec3 dayZenith(0.2f, 0.45f, 0.85f);
     glm::vec3 nightHorizon(0.05f, 0.07f, 0.15f);
