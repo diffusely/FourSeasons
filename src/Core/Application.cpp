@@ -14,8 +14,12 @@ bool Application::Init(Application &app)
         return false;
     }
 
-    bool ok = Shader::CreateFromFiles(app.shader, "shaders/basic.vert", "shaders/basic.frag");
-    if (!ok) {
+    if (!Shader::CreateFromFiles(app.shader, "shaders/basic.vert", "shaders/basic.frag")) {
+        Application::Shutdown(app);
+        return false;
+    }
+
+    if (!Sky::Create(app.sky)) {
         Application::Shutdown(app);
         return false;
     }
@@ -84,6 +88,7 @@ void Application::Shutdown(Application &app)
 {
     DebugUI::Destroy(app.ui);
     Shader::Destroy(app.shader);
+    Sky::Destroy(app.sky);
     
     Texture::Destroy(app.texture);
     Texture::Destroy(app.snow);
@@ -132,7 +137,7 @@ void Application::Render(Application &app)
     if (app.window.height == 0)
         return;
 
-    glClearColor(app.env.skyColor.r, app.env.skyColor.g, app.env.skyColor.b, 1.0f);
+    glClearColor(app.env.horizonColor.r, app.env.horizonColor.g, app.env.horizonColor.b, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     if (app.wireframe)
@@ -165,7 +170,13 @@ void Application::Render(Application &app)
     frame.cameraPos = glm::vec4(app.camera.position, 1.0f);
     frame.sunDir = glm::vec4(app.env.sunDir, 0.0f);
     frame.sunColor = glm::vec4(app.env.sunColor, app.env.ambient);
+    frame.zenithColor = glm::vec4(app.env.zenithColor, 1.0f);
+    frame.horizonColor = glm::vec4(app.env.horizonColor, 1.0f);
+
     UBO::Update(app.frameUBO, &frame, sizeof(FrameData));
+
+    Sky::Draw(app.sky);
+    Shader::Bind(app.shader);
 
     Shader::SetMat4(app.shader, "uModel", glm::mat4(1.0f));
     Terrain::Draw(app.terrain);

@@ -15,11 +15,15 @@ void Environment::Update(Environment &env, const WorldClock &clock)
     env.sunColor = glm::mix(orange, white, glm::smoothstep(0.0f, 0.4f, height));
     env.sunColor *= glm::smoothstep(-0.05f, 0.1f, height);
 
-    glm::vec3 nightSky(0.02f, 0.03f, 0.08f);
-    glm::vec3 daySky(0.45f, 0.7f, 0.95f);
-    glm::vec3 sunsetSky(0.9f, 0.45f, 0.25f);
-    env.skyColor = glm::mix(nightSky, daySky, day);
-    env.skyColor = glm::mix(env.skyColor, sunsetSky, sunset * 0.7f);
+    glm::vec3 nightZenith(0.01f, 0.01f, 0.04f);
+    glm::vec3 dayZenith(0.2f, 0.45f, 0.85f);
+    glm::vec3 nightHorizon(0.05f, 0.07f, 0.15f);
+    glm::vec3 dayHorizon(0.75f, 0.85f, 0.95f);
+    glm::vec3 sunsetHorizon(1.0f, 0.5f, 0.25f);
+
+    env.zenithColor = glm::mix(nightZenith, dayZenith, day);
+    env.horizonColor = glm::mix(nightHorizon, dayHorizon, day);
+    env.horizonColor = glm::mix(env.horizonColor, sunsetHorizon, sunset * 0.8f);
 
     env.ambient = glm::mix(0.05f, 0.3f, day);
 }

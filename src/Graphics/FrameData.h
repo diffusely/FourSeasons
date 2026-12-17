@@ -8,4 +8,7 @@ struct FrameData
     glm::vec4 cameraPos{0.0f};
     glm::vec4 sunDir{0.0f};
     glm::vec4 sunColor{0.0f}; // w = ambient
+
+    glm::vec4 zenithColor{0.0f};
+    glm::vec4 horizonColor{0.0f};
 };

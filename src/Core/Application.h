@@ -21,6 +21,7 @@
 #include "World/Terrain.h"
 #include "World/WorldClock.h"
 #include "World/Environment.h"
+#include "World/Sky.h"
 
 #include <SDL3/SDL.h>
 #include <glad/gl.h>
@@ -57,6 +58,7 @@ struct Application
     // World
     WorldClock clock;
     Environment env;
+    Sky sky;
 
     // Functions
     static bool Init(Application& app);
