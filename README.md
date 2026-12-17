@@ -54,7 +54,7 @@ vendor/         third-party libraries
 - [x] 3D and camera
 - [x] Debug UI (ImGui)
 - [x] Lighting
-- [ ] Island terrain
+- [x] Island terrain
 - [ ] Day/night cycle
 - [ ] Water
 - [ ] Shadows and HDR

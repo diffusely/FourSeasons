@@ -132,7 +132,7 @@ void Application::Render(Application &app)
     if (app.window.height == 0)
         return;
 
-    glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+    glClearColor(app.env.skyColor.r, app.env.skyColor.g, app.env.skyColor.b, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     if (app.wireframe)
@@ -157,15 +157,14 @@ void Application::Render(Application &app)
     glm::mat4 view = Camera::GetView(app.camera);
     glm::mat4 projection = glm::perspective(glm::radians(45.0f), aspect, 0.1f, 500.0f);
 
-    float angle = glm::radians(app.sunAngle);
-    glm::vec3 sunDir = glm::normalize(glm::vec3(std::cos(angle), std::sin(angle), 0.3f));
 
     FrameData frame;
+
     frame.view = view;
     frame.projection = projection;
     frame.cameraPos = glm::vec4(app.camera.position, 1.0f);
-    frame.sunDir = glm::vec4(sunDir, 0.0f);
-    frame.sunColor = glm::vec4(app.sunColor, app.ambient);
+    frame.sunDir = glm::vec4(app.env.sunDir, 0.0f);
+    frame.sunColor = glm::vec4(app.env.sunColor, app.env.ambient);
     UBO::Update(app.frameUBO, &frame, sizeof(FrameData));
 
     Shader::SetMat4(app.shader, "uModel", glm::mat4(1.0f));
@@ -179,9 +178,8 @@ void Application::Render(Application &app)
                                           app.camera.position.z);
     ImGui::SliderFloat("Snow", &app.snowAmount, 0.0f, 1.0f);
     ImGui::SliderFloat("Speed", &app.camera.speed, 1.0f, 20.0f);
-    ImGui::SliderFloat("Sun angle", &app.sunAngle, 0.0f, 360.0f);
-    ImGui::SliderFloat("Ambient", &app.ambient, 0.0f, 1.0f);
-    ImGui::ColorEdit3("Sun color", &app.sunColor.x);
+    ImGui::SliderFloat("Time", &app.clock.timeOfDay, 0.0f, 24.0f);
+    ImGui::SliderFloat("Time speed", &app.clock.speed, 0.0f, 5.0f);
     ImGui::Checkbox("Wireframe", &app.wireframe);
     ImGui::End();
     DebugUI::End();
@@ -192,4 +190,6 @@ void Application::Render(Application &app)
 void Application::Update(Application &app, float dt)
 {
     Camera::Move(app.camera, dt);
+    WorldClock::Update(app.clock, dt);
+    Environment::Update(app.env, app.clock);
 }

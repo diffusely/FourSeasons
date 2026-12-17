@@ -19,6 +19,8 @@
 #include "Debug/DebugUI.h"
 
 #include "World/Terrain.h"
+#include "World/WorldClock.h"
+#include "World/Environment.h"
 
 #include <SDL3/SDL.h>
 #include <glad/gl.h>
@@ -52,10 +54,9 @@ struct Application
     bool wireframe = false;
     float snowAmount = 0.0f;
 
-    // Sun
-    float sunAngle = 50.0f;
-    float ambient = 0.2f;
-    glm::vec3 sunColor{1.0f, 0.95f, 0.85f};
+    // World
+    WorldClock clock;
+    Environment env;
 
     // Functions
     static bool Init(Application& app);
