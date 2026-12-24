@@ -28,6 +28,10 @@ bool Application::Init(Application &app)
         Application::Shutdown(app);
         return false;
     }
+    if (!PostProcess::Create(app.post)) {
+        Application::Shutdown(app);
+        return false;
+    }
 
     if (!Texture::Create(app.texture, "assets/textures/grass.png")) {
         Application::Shutdown(app);
@@ -96,6 +100,9 @@ void Application::Shutdown(Application &app)
     Sky::Destroy(app.sky);
     Water::Destroy(app.water);
 
+    PostProcess::Destroy(app.post);
+    Framebuffer::Destroy(app.sceneFB);
+
     Texture::Destroy(app.texture);
     Texture::Destroy(app.snow);
     Texture::Destroy(app.sand); 
@@ -143,6 +150,14 @@ void Application::Render(Application &app)
     if (app.window.height == 0)
         return;
 
+    if (app.sceneFB.width != app.window.width || app.sceneFB.height != app.window.height) {
+        if (!Framebuffer::Create(app.sceneFB, app.window.width, app.window.height)) {
+            app.running = false;
+            return;
+        }
+    }
+    Framebuffer::Bind(app.sceneFB);
+
     glClearColor(app.env.horizonColor.r, app.env.horizonColor.g, app.env.horizonColor.b, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -156,6 +171,7 @@ void Application::Render(Application &app)
     Texture::Bind(app.snow, 1);
     Texture::Bind(app.sand, 2);
     Texture::Bind(app.rock, 3);
+
 
     Shader::SetInt(app.shader, "uSand", 2);
     Shader::SetInt(app.shader, "uRock", 3);
@@ -192,6 +208,10 @@ void Application::Render(Application &app)
     Terrain::Draw(app.terrain);
     Water::Draw(app.water, SDL_GetTicks() / 1000.0f);
 
+    Framebuffer::Unbind();
+    glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+    PostProcess::Draw(app.post, app.sceneFB, app.exposure);
+
     DebugUI::Begin();
     ImGui::Begin("Debug");
     ImGui::Text("FPS: %.0f", ImGui::GetIO().Framerate);
@@ -203,6 +223,7 @@ void Application::Render(Application &app)
     ImGui::SliderFloat("Time", &app.clock.timeOfDay, 0.0f, 24.0f);
     ImGui::SliderFloat("Time speed", &app.clock.speed, 0.0f, 5.0f);
     ImGui::SliderFloat("Fog", &app.env.fogBase, 0.0f, 0.05f);
+    ImGui::SliderFloat("Exposure", &app.exposure, 0.1f, 5.0f);
     ImGui::Checkbox("Wireframe", &app.wireframe);
     ImGui::End();
     DebugUI::End();

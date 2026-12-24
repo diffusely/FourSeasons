@@ -1,6 +1,12 @@
 #include "Environment.h"
 #include <cmath>
 
+// Convert a color picked by eye to linear light
+static glm::vec3 ToLinear(const glm::vec3 &color)
+{
+    return glm::pow(color, glm::vec3(2.2f));
+}
+
 void Environment::Update(Environment &env, const WorldClock &clock)
 {
     float angle = glm::radians((clock.timeOfDay - 6.0f) * 15.0f);
@@ -25,9 +31,17 @@ void Environment::Update(Environment &env, const WorldClock &clock)
     glm::vec3 dayHorizon(0.75f, 0.85f, 0.95f);
     glm::vec3 sunsetHorizon(1.0f, 0.5f, 0.25f);
 
+    // Sky colors for this time of day
     env.zenithColor = glm::mix(nightZenith, dayZenith, day);
     env.horizonColor = glm::mix(nightHorizon, dayHorizon, day);
     env.horizonColor = glm::mix(env.horizonColor, sunsetHorizon, sunset * 0.8f);
 
-    env.ambient = glm::mix(0.05f, 0.3f, day);
+    env.ambient = glm::mix(0.01f, 0.15f, day);
+
+    // Every color picked by eye goes to linear light
+    env.sunColor = ToLinear(env.sunColor);
+    env.moonColor = ToLinear(env.moonColor);
+    env.zenithColor = ToLinear(env.zenithColor);
+    env.horizonColor = ToLinear(env.horizonColor);
+
 }

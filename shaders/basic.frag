@@ -1,4 +1,5 @@
 #version 330 core
+#include "frame.glsl"
 
 in vec3 vNormal;
 in vec3 vWorldPos;
@@ -10,21 +11,7 @@ uniform float uSnowAmount;
 uniform sampler2D uSand;
 uniform sampler2D uRock;
 
-
 out vec4 FragColor;
-
-layout (std140) uniform Frame
-{
-    mat4 uView;
-    mat4 uProjection;
-    vec4 uCameraPos;
-    vec4 uSunDir;
-    vec4 uSunColor;   // w = ambient
-    vec4 uZenithColor;
-    vec4 uHorizonColor;
-    vec4 uMoonColor;
-    vec4 uFog;
-};
 
 void main()
 {
@@ -51,7 +38,7 @@ void main()
     // Under water: deeper means darker and bluer
     if (height < 0.0) {
         float depth = -height;
-        vec3 deepColor = vec3(0.02, 0.1, 0.15);
+        vec3 deepColor = pow(vec3(0.02, 0.1, 0.15), vec3(2.2));
         color = mix(color, deepColor, 1.0 - exp(-depth * 0.15));
     }
 

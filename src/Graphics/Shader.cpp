@@ -6,17 +6,34 @@
 #include <sstream>
 #include <string>
 
-static bool ReadFile(const char *path, std::string &text)
+static bool ReadFile(const std::string &path, std::string &text)
 {
     std::ifstream file(path);
     if (!file.is_open()) {
-        SDL_Log("Failed to open shader file: %s", path);
+        SDL_Log("Failed to open shader file: %s", path.c_str());
         return false;
     }
 
-    std::stringstream stream;
-    stream << file.rdbuf();
-    text = stream.str();
+    std::string line;
+    while (std::getline(file, line)) {
+        // Not an include: keep the line as it is
+        if (line.rfind("#include", 0) != 0) {
+            text += line + "\n";
+            continue;
+        }
+
+        // #include "name": paste that file here
+        size_t first = line.find('"');
+        size_t last = line.rfind('"');
+        if (first == std::string::npos || first == last) {
+            SDL_Log("Bad #include in shader file: %s", path.c_str());
+            return false;
+        }
+
+        std::string name = line.substr(first + 1, last - first - 1);
+        if (!ReadFile("shaders/" + name, text))
+            return false;
+    }
     return true;
 }
 
@@ -77,7 +94,7 @@ bool Shader::Create(Shader &shader, const char *vertexSource, const char *fragme
     return true;
 }
 
-bool Shader::CreateFromFiles(Shader &shader, const char *vertexPath, const char *fragmentPath)
+bool Shader::CreateFromFiles(Shader &shader, const std::string &vertexPath, const std::string &fragmentPath)
 {
     std::string vertexSource;
     std::string fragmentSource;

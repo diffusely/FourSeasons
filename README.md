@@ -56,7 +56,7 @@ vendor/         third-party libraries
 - [x] Lighting
 - [x] Island terrain
 - [x] Day/night cycle
-- [ ] Water
+- [x] Water
 - [ ] Shadows and HDR
 - [ ] Vegetation
 - [ ] Four seasons

@@ -2,13 +2,14 @@
 
 #include <glad/gl.h>
 #include <glm/glm.hpp>
+#include <string>
 
 struct Shader
 {
     GLuint id = 0;
 
     static bool Create(Shader& shader, const char* vertexSource, const char* fragmentSource);
-    static bool CreateFromFiles(Shader& shader, const char* vertexPath, const char* fragmentPath);
+    static bool CreateFromFiles(Shader& shader, const std::string& vertexPath, const std::string& fragmentPath);
     static void Bind(Shader& shader);
     static void Destroy(Shader& shader);
 

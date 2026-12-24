@@ -1,17 +1,5 @@
 #version 330 core
-
-layout (std140) uniform Frame
-{
-    mat4 uView;
-    mat4 uProjection;
-    vec4 uCameraPos;
-    vec4 uSunDir;
-    vec4 uSunColor;
-    vec4 uZenithColor;
-    vec4 uHorizonColor;
-    vec4 uMoonColor;
-    vec4 uFog;
-};
+#include "frame.glsl"
 
 out vec3 vRay;
 

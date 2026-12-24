@@ -1,6 +1,7 @@
 #pragma once
 #include "Graphics/Mesh.h"
 #include "Graphics/Shader.h"
+#include "World/Terrain.h"
 
 struct Water
 {

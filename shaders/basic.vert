@@ -1,4 +1,5 @@
 #version 330 core
+#include "frame.glsl"
 
 layout (location = 0) in vec3 aPos;
 layout (location = 1) in vec3 aNormal;
@@ -9,19 +10,6 @@ out vec3 vWorldPos;
 out vec2 vUV;
 
 uniform mat4 uModel;
-
-layout (std140) uniform Frame
-{
-    mat4 uView;
-    mat4 uProjection;
-    vec4 uCameraPos;
-    vec4 uSunDir;
-    vec4 uSunColor;   // w = ambient
-    vec4 uZenithColor;
-    vec4 uHorizonColor;
-    vec4 uMoonColor;
-    vec4 uFog;
-};
 
 void main()
 {

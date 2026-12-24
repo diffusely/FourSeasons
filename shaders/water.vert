@@ -1,19 +1,10 @@
 #version 330 core
+#include "frame.glsl"
 
 layout (location = 0) in vec3 aPos;
 
-layout (std140) uniform Frame
-{
-    mat4 uView;
-    mat4 uProjection;
-    vec4 uCameraPos;
-    vec4 uSunDir;
-    vec4 uSunColor;
-    vec4 uZenithColor;
-    vec4 uHorizonColor;
-    vec4 uMoonColor;
-    vec4 uFog;
-};
+layout (location = 2) in vec2 aUV;   // x = seabed height
+out float vSeabed;
 
 uniform float uTime;
 
@@ -32,6 +23,7 @@ void main()
 {
     vec2 p = aPos.xz;
     vec3 pos = vec3(p.x, Height(p), p.y);
+    vSeabed = aUV.x;
 
     // Normal
     float e = 0.1;

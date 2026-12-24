@@ -22,7 +22,7 @@ bool Water::Create(Water &water)
             vertices.insert(vertices.end(), {
                 x, 0.0f, z,
                 0.0f, 1.0f, 0.0f,
-                0.0f, 0.0f
+                Terrain::GetHeight(x, z), 0.0f
             });
         }
     }

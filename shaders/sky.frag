@@ -1,17 +1,5 @@
 #version 330 core
-
-layout (std140) uniform Frame
-{
-    mat4 uView;
-    mat4 uProjection;
-    vec4 uCameraPos;
-    vec4 uSunDir;
-    vec4 uSunColor;
-    vec4 uZenithColor;
-    vec4 uHorizonColor;
-    vec4 uMoonColor;
-    vec4 uFog;
-};
+#include "frame.glsl"
 
 in vec3 vRay;
 out vec4 FragColor;
@@ -33,7 +21,7 @@ void main()
     float toSun = dot(dir, uSunDir.xyz);
     float disc = smoothstep(0.9995, 0.9998, toSun);
     float glow = pow(max(toSun, 0.0), 8.0) * 0.4;
-    color += uSunColor.rgb * (disc + glow);
+    color += uSunColor.rgb * (disc * 10.0 + glow);
 
     float night = 1.0 - smoothstep(-0.1, 0.1, uSunDir.y);
     float aboveHorizon = smoothstep(0.0, 0.1, dir.y);

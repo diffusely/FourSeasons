@@ -24,6 +24,9 @@
 #include "World/Sky.h"
 #include "World/Water.h"
 
+#include "Graphics/Framebuffer.h"
+#include "Graphics/PostProcess.h"
+
 #include <SDL3/SDL.h>
 #include <glad/gl.h>
 
@@ -61,6 +64,11 @@ struct Application
     Environment env;
     Sky sky;
     Water water;
+
+    // Framebuffer
+    Framebuffer sceneFB;
+    PostProcess post;
+    float exposure = 1.5f;
 
     // Functions
     static bool Init(Application& app);
